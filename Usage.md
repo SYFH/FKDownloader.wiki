@@ -43,7 +43,8 @@ FKDownloader 采用计时器执行轮询执行任务, 间隔 1s, 默认情况下
 [[FKConfigure configure] activateQueue];
 ```     
 
-### FKBuilder    
+### FKBuilder   
+--- 
 
 构建者主要负责创建任务, 设定任务的基本信息等.    
     
@@ -71,6 +72,8 @@ builder.downloadType = FKDownloadBackground;
 FKDownloader 的每一个任务都对应一个本地信息文件, 当 App 因为重启等原因丢失内存缓存时, 一些信息获取逻辑会在控制台提示任务不存在等信息, 这时就需要手动执行上述流程, 使任务信息加载到内存中. 该场景可在 Demo 中下载信息列表界面中, 每个 Cell 赋值 URL 时看到.
 
 ### FKControl
+---
+
 主要负责控制任务状态    
 
 激活任务, 对 FKStateCancel 和 FKStateError 状态生效, 将任务重新排到任务队列中    
@@ -110,6 +113,8 @@ FKDownloader 的每一个任务都对应一个本地信息文件, 当 App 因为
 
 
 ### FKMessager
+---
+
 负责获取任务对应的信息    
 
 检查 URL 对应的任务是否存在, 将会在下载列表和磁盘缓存中查找    
@@ -186,6 +191,8 @@ NSString *path = [FKControl downloadedFilePathWithURL:@"Download URL"];
 ```     
 
 ### FKMiddleware
+---
+
 管理中间件, 包括请求中间件, 下载中间件和响应中间件    
 
 #### 请求中间件
@@ -230,6 +237,8 @@ NSString *path = [FKControl downloadedFilePathWithURL:@"Download URL"];
 
 
 ### FKDownloader
+---
+
 便捷类, 针对简单下载封装, 更复杂的逻辑可使用上述类进行实现    
 
 添加并开始任务    

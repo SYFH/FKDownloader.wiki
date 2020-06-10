@@ -38,7 +38,7 @@
 [[FKConfigure configure] takeSession];
 ```    
 
-FKDownloader 采用计时器执行轮询执行任务, 间隔 1s, 默认情况下, 该计时器不会激活, 需要现式激活后才可进行任务    
+FKDownloader 采用计时器执行轮询执行任务, 间隔 1s, 默认情况下, 该计时器不会激活, 需要显式激活后才可进行任务    
 ```
 [[FKConfigure configure] activateQueue];
 ```     
@@ -215,12 +215,12 @@ NSString *path = [FKControl downloadedFilePathWithURL:@"Download URL"];
 
 `-[FKMiddleware downloadURL:countOfBytesReceived:countOfBytesPreviousReceived:countOfBytesExpectedToReceive:]` 会在下载进度改变时调用, 与系统下载信息改变同步, 方法内部为子线程, UI 相关的操作请自行改变线程    
 
-这册响应中间件, 在任务完成下载或出错中断后被调用, 可以用来处理文件校验, 移动文件到指定路径等操作.    
+#### 响应中间件
+注册响应中间件, 在任务完成下载或出错中断后被调用, 可以用来处理文件校验, 移动文件到指定路径等操作.    
 ```
 [[FKMiddleware shared] registeResponseMiddleware:[CustomResponseMiddleware new]];
 ```      
 
-#### 响应中间件
 响应中间件协议中 `-[FKMiddleware processResponse:]` 方法会传进来一个 FKResponse 对象, 对象结构如下:    
 ```
 @interface FKResponse : NSObject

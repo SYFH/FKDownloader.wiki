@@ -236,23 +236,23 @@ NSString *path = [FKControl downloadedFilePathWithURL:@"Download URL"];
 其中 originalURL 是在构建时传入的链接, response 为系统返回的请求响应信息, 可从中获取相应头的信息. filePath 为下载的文件路径, 下载请求完成后, 文件会移动到此路径, 注意, 文件可能不存在. error 为系统返回的请求响应错误, 可能为网络中断, 验证无法通过, 不合法的返回值等问题.  
 
 
-### FKDownloader
+### FKDownloadTool
 ---
 
 便捷类, 针对简单下载封装, 更复杂的逻辑可使用上述类进行实现    
 
 添加并开始任务    
 ```
-[FKDownloader addURL:@"URL"];
+[FKDownloadTool addURL:@"URL"];
 ```    
 
 获取任务所有信息, 同 `+[FKMessager messagerWithURL:info:]` 方法, 将会不停被调用, 回调不在主线程    
 ```
-[FKDownloader getInfoWithURL:@"URL" complete:^(int64_t countOfBytesReceived,
-                                               int64_t countOfBytesPreviousReceived,
-                                               int64_t countOfBytesExpectedToReceive,
-                                               FKState state,
-                                               NSError * _Nullable error) {
+[FKDownloadTool getInfoWithURL:@"URL" complete:^(int64_t countOfBytesReceived,
+                                                 int64_t countOfBytesPreviousReceived,
+                                                 int64_t countOfBytesExpectedToReceive,
+                                                 FKState state,
+                                                 NSError * _Nullable error) {
         
     // do something...
 }];
@@ -260,25 +260,25 @@ NSString *path = [FKControl downloadedFilePathWithURL:@"Download URL"];
 
 暂停任务    
 ```
-[FKDownloader suspendWithURL:@"URL"];
+[FKDownloadTool suspendWithURL:@"URL"];
 ```    
 
 暂停所有任务    
 ```
-[FKDownloader suspendAllTask];
+[FKDownloadTool suspendAllTask];
 ```    
 
 恢复任务    
 ```
-[FKDownloader resumeWithURL:@"URL"];
+[FKDownloadTool resumeWithURL:@"URL"];
 ```    
 
 恢复所有任务    
 ```
-[FKDownloader resumeAllTask];
+[FKDownloadTool resumeAllTask];
 ```    
 
 取消并删除任务    
 ```
-[FKDownloader cancelWithURL:@"URL"];
+[FKDownloadTool cancelWithURL:@"URL"];
 ```
